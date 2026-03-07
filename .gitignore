@@ -1,1 +1,4 @@
 .ignore
+alembic.ini
+__pycache__
+.venv
