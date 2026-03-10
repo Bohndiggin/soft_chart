@@ -3,7 +3,14 @@
 from sqlalchemy import JSON, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.model.database.common_table import BaseTable
+from src.model.database.common_table import BaseTable, BaseTableNameDescription
+from src.model.database.structure_tables import (
+    APIEndpoint,
+    BackEnd,
+    FrontEnd,
+    Service,
+    WebServer,
+)
 from src.model.database.technology_tables import Framework, Language, Library
 
 
@@ -55,6 +62,8 @@ class FrontEndLanguages(BaseLanguageConnectiveTable):
         Integer, ForeignKey("frontEnds.id"), nullable=False
     )
 
+    front_end: Mapped[FrontEnd] = relationship(back_populates="frontEnds")
+
 
 class FrontEndLibraries(BaseLibrariesConnectiveTable):
     """What libraries does the front end use"""
@@ -65,6 +74,8 @@ class FrontEndLibraries(BaseLibrariesConnectiveTable):
         Integer, ForeignKey("frontEnds.id"), nullable=False
     )
 
+    front_end: Mapped[FrontEnd] = relationship(back_populates="frontEnds")
+
 
 class FrontEndFrameworks(BaseFrameworkConnectiveTable):
     """What frameworks does the front end use"""
@@ -74,6 +85,8 @@ class FrontEndFrameworks(BaseFrameworkConnectiveTable):
     front_end_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("frontEnds.id"), nullable=False
     )
+
+    front_end: Mapped[FrontEnd] = relationship(back_populates="frontEnds")
 
 
 # Back End
@@ -87,6 +100,8 @@ class BackEndLanguages(BaseLanguageConnectiveTable):
         Integer, ForeignKey("backEnds.id"), nullable=False
     )
 
+    back_end: Mapped[BackEnd] = relationship(back_populates="backEnds")
+
 
 class BackEndLibraries(BaseLibrariesConnectiveTable):
 
@@ -96,6 +111,8 @@ class BackEndLibraries(BaseLibrariesConnectiveTable):
         Integer, ForeignKey("backEnds.id"), nullable=False
     )
 
+    back_end: Mapped[BackEnd] = relationship(back_populates="backEnds")
+
 
 class BackEndFramework(BaseFrameworkConnectiveTable):
 
@@ -104,6 +121,8 @@ class BackEndFramework(BaseFrameworkConnectiveTable):
     back_end_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("backEnds.id"), nullable=False
     )
+
+    back_end: Mapped[BackEnd] = relationship(back_populates="backEnds")
 
 
 # Service
@@ -117,6 +136,8 @@ class ServiceLanguages(BaseLanguageConnectiveTable):
         Integer, ForeignKey("services.id"), nullable=False
     )
 
+    service: Mapped[Service] = relationship(back_populates="services")
+
 
 class ServiceLibraries(BaseLibrariesConnectiveTable):
 
@@ -125,6 +146,8 @@ class ServiceLibraries(BaseLibrariesConnectiveTable):
     service_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("services.id"), nullable=False
     )
+
+    service: Mapped[Service] = relationship(back_populates="services")
 
 
 class ServiceFramework(BaseFrameworkConnectiveTable):
@@ -135,36 +158,87 @@ class ServiceFramework(BaseFrameworkConnectiveTable):
         Integer, ForeignKey("services.id"), nullable=False
     )
 
-
-# Server
-
-
-class ServerLanguage(BaseLanguageConnectiveTable):
-
-    __tablename__ = "serverToLanguages"
+    service: Mapped[Service] = relationship(back_populates="services")
 
 
-class ServerLibrary(BaseLibrariesConnectiveTable):
-
-    __tablename__ = "serverToLibraries"
+# WebServer
 
 
-class ServerFramework(BaseFrameworkConnectiveTable):
+class WebServerLanguage(BaseLanguageConnectiveTable):
 
-    __tablename__ = "serverToFrameworks"
+    __tablename__ = "webServerToLanguages"
+
+    web_server_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("webServers.id"), nullable=False
+    )
+
+    web_server: Mapped[WebServer] = relationship(back_populates="webServers")
+
+
+class WebServerLibrary(BaseLibrariesConnectiveTable):
+
+    __tablename__ = "webServerToLibraries"
+
+    web_server_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("webServers.id"), nullable=False
+    )
+
+    web_server: Mapped[WebServer] = relationship(back_populates="webServers")
+
+
+class WebServerFramework(BaseFrameworkConnectiveTable):
+
+    __tablename__ = "webServerToFrameworks"
+
+    web_server_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("webServers.id"), nullable=False
+    )
+
+    web_server: Mapped[WebServer] = relationship(back_populates="webServers")
 
 
 # API EndPoint
 
 
-class APIEndpointServer(BaseTable):
+class APIEndpointWebServer(BaseTableNameDescription):
 
-    __tablename__ = "apiEndpointToServers"
+    __tablename__ = "apiEndpointToWebServers"
+
+    api_endpoint_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("apiEndpoints.id"), nullable=False
+    )
+
+    api_endpoint: Mapped[APIEndpoint] = relationship("apiEndpoints")
 
 
-class APIEndpointService(BaseTable):
+class APIEndpointService(BaseTableNameDescription):
+
     __tablename__ = "apiEndpointToServices"
 
+    api_endpoint_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("apiEndpoints.id"), nullable=False
+    )
 
-class APIEndpointBackEnd(BaseTable):
+    api_endpoint: Mapped[APIEndpoint] = relationship("apiEndpoints")
+
+
+class APIEndpointBackEnd(BaseTableNameDescription):
+
     __tablename__ = "apiEndpointToBackEnds"
+
+    api_endpoint_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("apiEndpoints.id"), nullable=False
+    )
+
+    api_endpoint: Mapped[APIEndpoint] = relationship("apiEndpoints")
+
+
+class APIEndpointConnection(BaseTableNameDescription):
+
+    __tablename__ = "apiEndpointToConnection"
+
+    api_endpoint_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("apiEndpoints.id"), nullable=False
+    )
+
+    api_endpoint: Mapped[APIEndpoint] = relationship("apiEndpoints")

@@ -2,15 +2,16 @@ import enum
 import typing
 from datetime import datetime
 
-from sqlalchemy import DateTime, String, Text, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class BaseTable(DeclarativeBase):
     __abstract__ = True
 
-    name: Mapped[str] = mapped_column(String(50), nullable=False)
-    description: Mapped[str] = mapped_column(Text, nullable=True)
+    id: Mapped[int] = mapped_column(
+        Integer, primary_key=True, autoincrement=True, name="id"
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -46,3 +47,40 @@ class BaseTable(DeclarativeBase):
             else:
                 result[column_name] = str(value) if value is not None else None
         return result
+
+
+class BaseTableNameDescription(BaseTable):
+    __abstract__ = True
+
+    name: Mapped[str] = mapped_column(String(50), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=True)
+
+
+class Project(BaseTableNameDescription):
+
+    __tablename__ = "projects"
+
+
+class ProjectGroup(BaseTableNameDescription):
+
+    __tablename__ = "projectGroups"
+
+
+class Environment(BaseTableNameDescription):
+
+    __tablename__ = "environments"
+
+
+class ProjectEnvironment(BaseTableNameDescription):
+
+    __tablename__ = "projectToEnvironments"
+
+    project_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("projects.id"), nullable=True
+    )
+    environment_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("environments.id"), nullable=True
+    )
+
+    project: Mapped[Project] = relationship(back_populates="projects")
+    environment: Mapped[Environment] = relationship(back_populates="environments")
