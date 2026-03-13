@@ -71,7 +71,7 @@ class Environment(BaseTableNameDescription):
     __tablename__ = "environments"
 
 
-class ProjectEnvironment(BaseTableNameDescription):
+class ProjectEnvironment(BaseTable):
 
     __tablename__ = "projectToEnvironments"
 
@@ -81,6 +81,9 @@ class ProjectEnvironment(BaseTableNameDescription):
     environment_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("environments.id"), nullable=True
     )
+    project_group_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("projectGroups.id"), nullable=True
+    )
 
-    project: Mapped[Project] = relationship(back_populates="projects")
-    environment: Mapped[Environment] = relationship(back_populates="environments")
+    project: Mapped[Project] = relationship()
+    environment: Mapped[Environment] = relationship()

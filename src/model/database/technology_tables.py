@@ -1,6 +1,6 @@
 """Tech Tables, from hard to software"""
 
-from sqlalchemy import JSON, ForeignKey, Integer, String, Text
+from sqlalchemy import ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.model.database.common_table import BaseTableNameDescription
@@ -40,7 +40,7 @@ class APIProtocol(BaseTechnologyTable):
     __tablename__ = "apiProtocols"
 
     type_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("apiProtocolTypes"), nullable=False
+        Integer, ForeignKey("apiProtocolTypes.id"), nullable=False
     )
 
 
@@ -67,7 +67,7 @@ class Integration(BaseTechnologyTable):
     __tablename__ = "integrations"
 
     type_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("externalIntegrationTypes.id"), nullable=True
+        Integer, ForeignKey("integrationTypes.id"), nullable=True
     )
 
 
@@ -76,7 +76,7 @@ class Authentication(BaseTechnologyTable):
     __tablename__ = "authentications"
 
     type_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("externalAuthenticationTypes.id"), nullable=True
+        Integer, ForeignKey("authenticationTypes.id"), nullable=True
     )
 
 

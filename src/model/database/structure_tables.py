@@ -1,7 +1,7 @@
 from sqlalchemy import JSON, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from src.model.database.common_table import BaseTable, BaseTableNameDescription
+from src.model.database.common_table import BaseTableNameDescription
 
 
 class BaseStructureTable(BaseTableNameDescription):
@@ -56,6 +56,10 @@ class WebServer(BaseStructureTable):
     """Not physical"""
 
     __tablename__ = "webServers"
+
+    type_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("webServerTypes.id"), nullable=False
+    )
 
 
 class FrontEnd(BaseStructureTable):

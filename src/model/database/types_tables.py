@@ -1,6 +1,3 @@
-from sqlalchemy import JSON, ForeignKey, Integer, Text
-from sqlalchemy.orm import Mapped, mapped_column
-
 from src.model.database.common_table import BaseTableNameDescription
 
 
@@ -34,9 +31,19 @@ class DatabaseType(BaseTypeTable):
     __tablename__ = "databaseTypes"
 
 
+class APIProtocolType(BaseTypeTable):
+
+    __tablename__ = "apiProtocolTypes"
+
+
+class WebServerType(BaseTypeTable):
+
+    __tablename__ = "webServerTypes"
+
+
 class AuthenticationType(BaseTypeTable):
 
-    __tablename__ = "authenticationType"
+    __tablename__ = "authenticationTypes"
 
 
 class ExternalServiceType(BaseTypeTable):
